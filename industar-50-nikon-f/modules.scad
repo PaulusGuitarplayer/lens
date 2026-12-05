@@ -16,7 +16,7 @@ module optical_module() {
     difference() {
         union() {
             translate([0, 0, 42])
-            threaded_rod(d = 37, l = 18, pitch = 2, align = V_TOP); //helicoid thread
+            metric_trapezoidal_threaded_rod(d = 37, l = 18, pitch = 2, starts = 3, align = V_TOP); //helicoid thread
             translate([0, 0, ffd + 10])
             cylinder(h = 4, r = 27); //optical module head
             translate([0, 0, ffd+3])
@@ -37,7 +37,7 @@ module optical_module() {
             }
         }
         translate([0, 0, 40])
-        cylinder(h = 5, d = 31); //place for optical mount nut
+        cylinder(h = 5, d = 31); //place for optical module mount nut
         translate([0, 0, 45])
         cylinder(h = 5, d = 29); //place for bushing
         translate([0, 0, 50])
@@ -55,6 +55,24 @@ module optical_module() {
                             translate([0, -4, 0])
                             circle(0.5, $fn = 20);
                         }
+                    }
+                }
+            }
+        }
+    }
+}
+
+module aperture_scale() {
+    for(i = [1:original_lens]) {
+        rotate([0, 0, i*(360/original_lens)]) {
+            for(a = [[0, 3.5], [11, 4], [31, 5.6], [47, 8], [59, 11], [69, 16]]) { //f-stop scale
+                rotate([0, 0, -a[0]])
+                translate([0, 24, ffd + 13.5]) {
+                    linear_extrude(0.5) {
+                        rotate([0, 0, 90])
+                        text(str(a[1]), size = 3, halign = "center", valign = "center");
+                        translate([0, -4, 0])
+                        circle(0.5, $fn = 20);
                     }
                 }
             }
@@ -95,7 +113,7 @@ module mount() {
             cylinder(h = 4, r1 = 30, r2 = 25); //helicoid body
         }
         translate([0, 0, 40])
-        threaded_rod(d = 37.1, l = 20, pitch = 2, align = V_TOP); //helicoid thread
+        metric_trapezoidal_threaded_rod(d = 37.1, l = 18, pitch = 2, starts = 3, align = V_TOP) //helicoid thread
         translate([24.5, 0, 0]) //mount lock
         rotate([0, 0, -90])
         intersection() {
@@ -116,11 +134,21 @@ module mount() {
     }
 }
 
+module position_marker() {
+    intersection() {
+        translate([0, 0, ffd])
+        cylinder(h = 3, r = 30);
+        translate([0, 30, ffd + 1.5])
+        sphere(1, $fn = 20);
+    }
+}
+
 module helicoid_stop_nut() {
     translate([0, 0, 42])
     difference() {
         cylinder(h = ffd - 4.1 - 40, r = 20.25); //nut body
-        threaded_rod(d = 37, l = 20, pitch = 2); //nut thread
+        translate([0, 0, -0.01])
+        metric_trapezoidal_threaded_rod(d = 37, l = 18, pitch = 2, starts = 3, align = V_TOP) //nut thread
         translate([-19, 0, 0]) //nut spanner pin holes
         cylinder(h = 10, r = 0.7);
         translate([19, 0, 0])
@@ -128,12 +156,12 @@ module helicoid_stop_nut() {
     }
 }
 
-//color("red")
+/*color("red")
 difference() {
     optical_module();
-    //cube(500);
+    cube(500);
 }
-/*color("green")
+color("green")
 difference() {
     mount();
     cube(500);
@@ -147,5 +175,4 @@ color("purple")
 difference() {
     helicoid_stop_nut();
     cube(500);
-}
-*/
+}*/
