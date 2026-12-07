@@ -113,7 +113,7 @@ module mount() {
             cylinder(h = 4, r1 = 30, r2 = 25); //helicoid body
         }
         translate([0, 0, 40])
-        metric_trapezoidal_threaded_rod(d = 37.1, l = 18, pitch = 2, starts = 3, align = V_TOP) //helicoid thread
+        metric_trapezoidal_threaded_rod(d = 37.1, l = 18, pitch = 2, starts = 3, align = V_TOP); //helicoid thread
         translate([24.5, 0, 0]) //mount lock
         rotate([0, 0, -90])
         intersection() {
@@ -160,12 +160,12 @@ module helicoid_stop_nut() {
 difference() {
     optical_module();
     cube(500);
-}
-color("green")
+}*/
+//color("green")
 difference() {
     mount();
-    cube(500);
-}
+    //cube(500);
+}/*
 color("blue")
 difference() {
     optical_module_bushing();
