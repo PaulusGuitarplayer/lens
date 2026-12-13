@@ -10,15 +10,17 @@ original_lens = 3; //2 for industar-50-2, 3 for older industar-50
 $fn = 180;
 //$fn = 20;
 
-clearance = 0.1;
+clearance = 0.2;
 
 function cir_to_angle(c) = 360/((PI*46.4)/c);
 
 module optical_module() {
     difference() {
         union() {
-            translate([0, 0, 42])
-            threaded_rod(d = 37, l = 18, pitch = 5, align = V_TOP); //helicoid thread
+            translate([0, 0, 42]) {
+                threaded_rod(d = 37, l = 18, pitch = 5, align = V_TOP); //helicoid thread
+                cylinder(d = 32, h = 18); //crutch
+            }
             translate([0, 0, ffd + 10])
             cylinder(h = 4, r = 27); //optical module head
             translate([0, 0, ffd+3])
@@ -39,7 +41,7 @@ module optical_module() {
             }
         }
         translate([0, 0, 40])
-        cylinder(h = 5, d = 31); //place for optical module mount nut
+        cylinder(h = 5, d = 30); //place for optical module mount nut
         translate([0, 0, 45])
         cylinder(h = 5, d = 29); //place for bushing
         translate([0, 0, 50])
@@ -116,8 +118,10 @@ module mount() {
             translate([0, 0, ffd+3])
             cylinder(h = 4, r1 = 30, r2 = 25); //helicoid body
         }
-        translate([0, 0, 40])
-        threaded_rod(d = 37+clearance, l = 18, pitch = 5, align = V_TOP); //helicoid thread
+        translate([0, 0, 40]) {
+            threaded_rod(d = 37+clearance, l = 18, pitch = 5, align = V_TOP); //helicoid thread
+            cylinder(d = 32+clearance, h = 18); //crutch
+        }
         translate([24.5, 0, 0]) //mount lock
         rotate([0, 0, -90])
         intersection() {
@@ -151,8 +155,10 @@ module helicoid_stop_nut() {
     translate([0, 0, 42])
     difference() {
         cylinder(h = ffd - 4.1 - 40, r = 20.25); //nut body
-        translate([0, 0, -0.01])
-        threaded_rod(d = 37, l = 18, pitch = 5, align = V_TOP); //nut thread
+        translate([0, 0, -0.01]) {
+            threaded_rod(d = 37+clearance, l = 18, pitch = 5, align = V_TOP); //nut thread
+            cylinder(d = 32+clearance, h = 18); //crutch
+        }
         translate([-19, 0, 0]) //nut spanner pin holes
         cylinder(h = 10, r = 0.7);
         translate([19, 0, 0])
@@ -163,7 +169,7 @@ module helicoid_stop_nut() {
 color("red")
 difference() {
     optical_module();
-    cube(500);
+    //cube(500);
 }
 /*color("green")
 difference() {
